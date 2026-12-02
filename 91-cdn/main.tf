@@ -26,7 +26,7 @@ resource "aws_cloudfront_distribution" "alb" {
     max_ttl                = 86400
     compress               = true
     viewer_protocol_policy = "redirect-to-https"
-    cache_policy_id          = data.aws_cloudfront_cache_policy.caching_optimised.id
+    cache_policy_id        = data.aws_cloudfront_cache_policy.caching_optimised.id
   }
   # 1
   ordered_cache_behavior {
@@ -40,7 +40,7 @@ resource "aws_cloudfront_distribution" "alb" {
     max_ttl                = 86400
     compress               = true
     viewer_protocol_policy = "redirect-to-https"
-    cache_policy_id          = data.aws_cloudfront_cache_policy.caching_optimised.id
+    cache_policy_id        = data.aws_cloudfront_cache_policy.caching_optimised.id
   }
 
   default_cache_behavior {
