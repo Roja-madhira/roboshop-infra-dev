@@ -359,3 +359,35 @@ resource "aws_vpc_security_group_ingress_rule" "bastion_mylap" {
   ip_protocol = "tcp"
   to_port     = 22
 }
+resource "aws_vpc_security_group_ingress_rule" "vpn_1194" {
+  security_group_id = local.vpn_sg_id # destination, where you are creating the rule
+
+  cidr_ipv4   = "0.0.0.0/0" # source, where is traffic coming from
+  from_port   = 1194
+  ip_protocol = "tcp"
+  to_port     = 1194
+}
+resource "aws_vpc_security_group_ingress_rule" "vpn_943" {
+  security_group_id = local.vpn_sg_id # destination, where you are creating the rule
+
+  cidr_ipv4   = "0.0.0.0/0" # source, where is traffic coming from
+  from_port   = 943
+  ip_protocol = "tcp"
+  to_port     = 943
+}
+resource "aws_vpc_security_group_ingress_rule" "vpn_443" {
+  security_group_id = local.vpn_sg_id # destination, where you are creating the rule
+
+  cidr_ipv4   = "0.0.0.0/0" # source, where is traffic coming from
+  from_port   = 443
+  ip_protocol = "tcp"
+  to_port     = 443
+}
+resource "aws_vpc_security_group_ingress_rule" "vpn_ssh" {
+  security_group_id = local.vpn_sg_id # destination, where you are creating the rule
+
+  cidr_ipv4   = "${chomp(data.http.my_ipv4.response_body)}/32" # source, where is traffic coming from
+  from_port   = 22
+  ip_protocol = "tcp"
+  to_port     = 22
+}
