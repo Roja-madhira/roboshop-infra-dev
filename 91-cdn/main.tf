@@ -2,6 +2,10 @@ resource "aws_cloudfront_distribution" "alb" {
   enabled         = true
   comment         = "CloudFront distribution for ALB"
 
+  aliases = [
+    "${var.project}-cdn.${var.domain_name}"
+  ]
+
   origin {
     domain_name = "${var.project}-${var.environment}.${var.domain_name}"
     origin_id   = "${var.project}-${var.environment}.${var.domain_name}"
