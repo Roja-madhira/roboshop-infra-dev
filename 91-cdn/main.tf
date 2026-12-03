@@ -71,13 +71,13 @@ resource "aws_cloudfront_distribution" "alb" {
 
 resource "aws_route53_record" "cdn" {
   zone_id = var.zone_id
-  name    = "${var.project}-cdn.${var.domain_name}" # roboshop-cdn.daws92s.store
+  name    = "${var.project}-cdn.${var.domain_name}" # roboshop-cdn.daws92s.shop
   type    = "A"
 
   alias {
     name                   = aws_cloudfront_distribution.alb.domain_name
     zone_id                = aws_cloudfront_distribution.alb.hosted_zone_id
-    evaluate_target_health = true
+    evaluate_target_health = false
   }
   allow_overwrite = true
 }
