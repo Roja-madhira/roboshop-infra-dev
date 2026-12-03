@@ -81,7 +81,7 @@ resource "aws_route53_record" "cdn" {
   alias {
     name                   = aws_cloudfront_distribution.alb.domain_name
     zone_id                = aws_cloudfront_distribution.alb.hosted_zone_id
-    evaluate_target_health = false
+    evaluate_target_health = true
   }
   allow_overwrite = true
 }
